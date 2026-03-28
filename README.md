@@ -7,7 +7,7 @@
 - implementation of rate limit
 - appropriate notification for user actions
 - JWT authentication
-- Full docker support
+- full docker support
 
 ## Tech Stack
 ### Frontend
@@ -85,6 +85,6 @@ docker compose down
 ```
 
 ## Access the App
-### Frontend : http://localhost:5173
-### Backend : http://loclahost:3000
-### Database : localhost:5432
+```
+http://localhost
+```
