@@ -1,90 +1,166 @@
-# DevMeter - PERN Stack SAAS App with JWT authentication
+# DevMeter - PERN Stack SaaS App with JWT Authentication
 
 ## Features
-- very clean and minimalistic UI using tailwind css
-- dark and light themes as per user's preference
-- user can mark their keys inactive
-- implementation of rate limit
-- appropriate notification for user actions
-- JWT authentication
-- full docker support
+
+* Clean and minimalistic UI using Tailwind CSS
+* Dark and light themes based on user preference
+* Ability to mark API keys as inactive
+* Rate limiting implementation
+* User-friendly notifications for actions
+* JWT-based authentication
+* Full Docker support
+
+---
 
 ## Tech Stack
-### Frontend
-- Vite
-- Tailwind CSS 
-- React
-- TypeScript
-- React Hot Toast
-### Backend
-- Express
-- Node.js
-- TypeScript
-### Database 
-- PostgreSQL
-### Authentication 
-- JSON Web Tokens(JWT)
 
-## Installation and Setup
-- Clone git repo : https://github.com/vickykalsi/devmeter-app.git
-- Install frontend dependencies
+### Frontend
+
+* Vite
+* React
+* TypeScript
+* Tailwind CSS
+* React Hot Toast
+
+### Backend
+
+* Node.js
+* Express
+* TypeScript
+
+### Database
+
+* PostgreSQL
+
+### Authentication
+
+* JSON Web Tokens (JWT)
+
+---
+
+## Local Installation and Setup
+
+### 1. Clone Repository
+
 ```
-cd "devmeter-app"/frontend
+git clone https://github.com/vickykalsi/devmeter-app.git
+cd devmeter-app
+```
+
+---
+
+### 2. Frontend Setup
+
+```
+cd frontend
 npm install
 ```
-- Create two env files - .env.production and .env.development
+
+Create environment files:
+
+```
+.env.development
+.env.production
+```
+
+Add:
+
 ```
 VITE_API_URL=http://localhost:3000
 ```
-- Install backend dependencies
+
+---
+
+### 3. Backend Setup
+
 ```
-cd "devmeter-app"/backend
+cd ../backend
 npm install
 ```
-- Create .env file
+
+Create `.env` file:
+
 ```
 FRONTEND_BASE_URL=http://localhost:5173
 DB_CONNECTION_STRING=postgres://postgres:1234@localhost:5432/api_meter
-JWT_SECRET_STRING=this is my JWT secret string
+JWT_SECRET_STRING=your_secret_key
 NODE_ENV=development
 ```
-- Install root dependencies
-```
-cd "devmeter-app"
-npm install
-```
-- Start App
+
+---
+
+### 4. Start Application
+
 ```
 npm run dev
 ```
-- Visit http://localhost:5173 on your browser 
+
+Visit:
+
+```
+http://localhost:5173
+```
+
+---
 
 ## Notes
-- make sure postgres server is running
-- database api_meter must exist
 
-## Docker Support
-This project can also be run using docker compose which will start below containers
-- Frontend
-- Backend
-- PostgreSQL Database
+* Ensure PostgreSQL is running locally
+* Database `api_meter` must exist
 
-## Requirements
-- Docker 
+---
 
-## Start Containers
-From project root
+## Docker Setup
+
+Run the entire application using Docker Compose.
+
+### Requirements
+
+* Docker installed
+
+---
+
+### 1. Create Root `.env` File
+
+Create a `.env` file in the project root:
+
+```
+POSTGRES_USER=postgres
+POSTGRES_PASSWORD=your_postgresql_password
+POSTGRES_DB=api_meter
+FRONTEND_BASE_URL=http://frontend
+DB_CONNECTION_STRING=postgres://postgres:your_postgresql_password@database:5432/api_meter
+NODE_ENV=development
+```
+
+> ⚠️ Ensure the password matches in both variables.
+
+---
+
+### 2. Start Containers
+
 ```
 docker compose up -d --build
 ```
-this will start all 3 containers
 
-## Stop Containers
+This will start:
+
+* Frontend (Nginx)
+* Backend (Node.js)
+* PostgreSQL database
+
+---
+
+### 3. Stop Containers
+
 ```
 docker compose down
 ```
 
-## Access the App
+---
+
+### 4. Access Application
+
 ```
 http://localhost
 ```
